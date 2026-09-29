@@ -63,8 +63,12 @@ retention:
 service:
   production_phase: static_website
   live_backend: false
-  note: Das vorhandene .NET-/SQLite-Backend ist ein nicht produktiv angebundenes Grundgerüst und nicht Teil dieser Fassung.
+  note: >-
+    Seit 2026-09 statische Rechner-Seite (Hypothekenrechner, Schlafrechner),
+    Berechnungen im Browser, ohne Cookies, Analytics, Werbung oder externe
+    Ressourcen. Vor Einfuehrung von Werbung (geplant: Google AdSense) muessen
+    features, providers und privacy_modules angepasst und freigegeben werden.
 
 source:
-  repository: E:\Project\Weedli
-  verified_at: "2026-07-28"
+  repository: C:\Users\Andy\Documents\FLOW100\08_Sources\weedli.ch
+  verified_at: "2026-09-29"

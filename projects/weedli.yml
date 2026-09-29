@@ -27,16 +27,18 @@ features:
   payments: false
   essential_cookies: false
   analytics: false
-  advertising: false
+  advertising: true
 
 providers:
   - self-hosted-eu
+  - google-adsense
 
 privacy_modules:
   - controller
   - data-subject-rights
   - data-security
   - hosting-server-logs
+  - advertising
   - international-transfers
   - retention-deletion
 
@@ -51,6 +53,19 @@ privacy_details:
       - self-hosted-eu
     retention_refs:
       - server_logs
+  advertising:
+    purpose: Finanzierung der kostenlosen Rechner durch Werbung (Google AdSense); Auslieferung, Messung, Missbrauchsabwehr und – mit Einwilligung – Personalisierung von Anzeigen; Einwilligungsverwaltung über die TCF-zertifizierte CMP von Google.
+    data_categories:
+      - IP-Adresse
+      - Geräte- und Browserangaben
+      - aufgerufene Seite und Zeitpunkt
+      - Cookie- und Gerätekennungen
+      - Interaktionen mit Anzeigen
+      - Einwilligungsentscheidung (TCF-String)
+    recipients:
+      - google-adsense
+    retention_refs:
+      - advertising_cookies
 
 terms_modules: []
 
@@ -59,15 +74,17 @@ retention:
     basis: duration
     value: 30
     unit: days
+  advertising_cookies:
+    basis: until_deletion
 
 service:
   production_phase: static_website
   live_backend: false
   note: >-
-    Seit 2026-09 statische Rechner-Seite (Hypothekenrechner, Schlafrechner),
-    Berechnungen im Browser, ohne Cookies, Analytics, Werbung oder externe
-    Ressourcen. Vor Einfuehrung von Werbung (geplant: Google AdSense) muessen
-    features, providers und privacy_modules angepasst und freigegeben werden.
+    Statische Rechner-Seite (Hypothekenrechner, Schlafrechner), Berechnungen im
+    Browser. Werbung ueber Google AdSense mit der TCF-zertifizierten CMP von
+    Google (Privacy & Messaging); ohne Einwilligung nur nicht personalisierte
+    bzw. eingeschraenkte Anzeigen. Keine eigenen Cookies, kein Analytics.
 
 source:
   repository: C:\Users\Andy\Documents\FLOW100\08_Sources\weedli.ch

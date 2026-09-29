@@ -1,9 +1,9 @@
 ---
-version: 1.0.0
-source_version: 1.0.0
-date: 2026-07-30
-change_reason: Primera traducción al español de los módulos de privacidad de CaptHook.
-review_status: approved
+version: 1.1.0-draft
+source_version: 1.1.0-draft
+date: 2026-09-29
+change_reason: "Nueva sección sobre publicidad con Google AdSense, cookies y consentimiento; ampliaciones sobre transferencias internacionales y conservación."
+review_status: fachlich-und-rechtlich-zu-pruefen
 ---
 
 {% if "controller" in project.privacy_modules %}
@@ -68,6 +68,48 @@ cookie de idioma `capthook_locale`. No hay cookies analíticas, publicitarias ni
 de seguimiento.
 {% endif %}
 
+{% if "advertising" in project.privacy_modules %}
+## 8a. Publicidad, cookies y consentimiento
+
+{{ project.name }} es gratuito y se financia con publicidad mediante Google
+AdSense. Para las personas en Suiza y el EEE, el proveedor es Google Ireland
+Limited, Gordon House, Barrow Street, Dublín 4, Irlanda, que actúa como
+responsable independiente.
+
+Google y los proveedores externos autorizados por Google utilizan cookies y
+tecnologías similares, como el almacenamiento local o identificadores del
+dispositivo, para mostrar anuncios, medir su visualización y eficacia,
+prevenir fraudes y abusos y –solo con consentimiento– personalizar los
+anuncios según visitas anteriores a este u otros sitios web. Pueden tratarse,
+en particular, la dirección IP, datos del dispositivo y del navegador, la
+página visitada, la hora, identificadores de cookies e interacciones con
+anuncios.
+
+En la primera visita, un cuadro de consentimiento de Google pregunta si pueden
+utilizarse cookies y anuncios personalizados. Se trata de una plataforma de
+gestión del consentimiento certificada por Google conforme al Transparency &
+Consent Framework de IAB. Sin consentimiento, como máximo se muestran anuncios
+no personalizados o limitados. Su elección se guarda en el dispositivo para
+que el cuadro no aparezca en cada visita.
+
+El consentimiento es voluntario y puede modificarse o retirarse en cualquier
+momento con efecto para el futuro mediante el enlace «Datenschutzeinstellungen»
+(configuración de privacidad) del sitio o el icono de configuración que
+muestra Google.
+
+Cuando se aplica el RGPD, la publicidad personalizada y el acceso no esencial
+al dispositivo se basan en el consentimiento (art. 6.1.a RGPD) y la demás
+entrega de anuncios en el interés legítimo en financiar el servicio gratuito
+(art. 6.1.f RGPD).
+
+Más información:
+[Cómo utiliza Google los datos de los sitios de sus socios](https://policies.google.com/technologies/partner-sites?hl=es)
+y la [Política de privacidad de Google](https://policies.google.com/privacy?hl=es).
+También puede desactivar los anuncios personalizados de Google en la
+[configuración de anuncios](https://adssettings.google.com) y los de otros
+proveedores en [youronlinechoices.eu](https://www.youronlinechoices.eu).
+{% endif %}
+
 {% if "contact" in project.privacy_modules %}
 ## 9. Contacto y soporte
 
@@ -85,6 +127,10 @@ usarse para iniciar sesión y Stripe para suscripciones.{% endif %}
 {% if "slack-webhooks" in project.providers %}Los destinos elegidos pueden
 recibir eventos.{% endif %} Se aplican las garantías exigidas. Los datos no se
 venden.
+
+{% if "google-adsense" in project.providers %}Para la publicidad (sección 8a),
+los datos pueden transferirse a Google LLC en EE. UU. Google LLC está
+certificada conforme al EU-U.S. y al Swiss-U.S. Data Privacy Framework.{% endif %}
 {% endif %}
 
 {% if "retention-deletion" in project.privacy_modules %}
@@ -94,6 +140,11 @@ Los registros del servidor se conservan normalmente durante un máximo de 30
 días. {% if project.features.user_accounts %}Cuentas, pipes, eventos, destinos
 y registros se conservan hasta su eliminación. Los documentos contables
 permanecen durante el plazo legal.{% endif %}
+
+{% if "advertising" in project.privacy_modules %}Las cookies y entradas
+similares de Google y de terceros tienen plazos fijados por cada proveedor. Su
+elección de consentimiento se conserva hasta que la modifique, la elimine en el
+navegador o se le vuelva a preguntar.{% endif %}
 {% endif %}
 
 {% if "data-security" in project.privacy_modules %}

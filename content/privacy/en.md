@@ -1,9 +1,9 @@
 ---
-version: 1.0.0
-source_version: 1.0.0
-date: 2026-07-30
-change_reason: Initial English translation of the CaptHook privacy modules.
-review_status: approved
+version: 1.1.0-draft
+source_version: 1.1.0-draft
+date: 2026-09-29
+change_reason: "New section on advertising with Google AdSense, cookies and consent; additions on international transfers and retention."
+review_status: fachlich-und-rechtlich-zu-pruefen
 ---
 
 {% if "controller" in project.privacy_modules %}
@@ -70,6 +70,43 @@ language preference cookie `capthook_locale` are used. There are no analytics,
 tracking or advertising cookies.
 {% endif %}
 
+{% if "advertising" in project.privacy_modules %}
+## 8a. Advertising, cookies and consent
+
+{{ project.name }} is free and funded by advertising through Google AdSense.
+For people in Switzerland and the EEA the provider is Google Ireland Limited,
+Gordon House, Barrow Street, Dublin 4, Ireland, which acts as an independent
+controller.
+
+Google and third-party vendors approved by Google use cookies and similar
+technologies such as local storage or device identifiers to serve ads, measure
+their delivery and performance, prevent fraud and abuse and – only with
+consent – personalise ads based on previous visits to this or other websites.
+This may involve the IP address, device and browser information, the page
+visited, the time, cookie identifiers and interactions with ads.
+
+On the first visit, a Google consent dialog asks whether cookies and
+personalised ads may be used. It is a consent management platform certified
+by Google under the IAB Transparency & Consent Framework. Without consent, at
+most non-personalised or limited ads are shown. Your choice is stored on your
+device so the dialog does not appear on every visit.
+
+Consent is voluntary and can be changed or withdrawn at any time with effect
+for the future via the “Datenschutzeinstellungen” (privacy settings) link on
+the website or the settings icon shown by Google.
+
+Where the GDPR applies, personalised advertising and non-essential access to
+your device are based on consent (Art. 6(1)(a) GDPR) and other ad delivery on
+the legitimate interest in funding the free service (Art. 6(1)(f) GDPR).
+
+More information:
+[How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites?hl=en)
+and the [Google Privacy Policy](https://policies.google.com/privacy?hl=en).
+You can also turn off personalised ads from Google in
+[Google Ads Settings](https://adssettings.google.com) and from other vendors
+at [youronlinechoices.eu](https://www.youronlinechoices.eu).
+{% endif %}
+
 {% if "contact" in project.privacy_modules %}
 ## 9. Contact and support
 
@@ -87,6 +124,10 @@ may be used for sign-in and Stripe for paid subscriptions.{% endif %}
 {% if "slack-webhooks" in project.providers %}User-selected Slack, Discord or
 Microsoft destinations may receive events.{% endif %} Applicable safeguards
 are used where required. Personal data is not sold.
+
+{% if "google-adsense" in project.providers %}For advertising (section 8a),
+data may be transferred to Google LLC in the USA. Google LLC is certified under
+the EU-U.S. and the Swiss-U.S. Data Privacy Framework.{% endif %}
 {% endif %}
 
 {% if "retention-deletion" in project.privacy_modules %}
@@ -97,6 +138,11 @@ Server logs are generally kept for no more than 30 days.
 and delivery records are kept until the account or pipe is deleted. Events
 currently have no automatic deletion period. Statutory billing records remain
 for the legally required period.{% endif %}
+
+{% if "advertising" in project.privacy_modules %}Cookies and similar
+entries set by Google and third-party vendors have lifetimes defined by the
+respective provider. Your consent choice is stored until you change it, delete
+it in your browser or are asked again.{% endif %}
 {% endif %}
 
 {% if "data-security" in project.privacy_modules %}

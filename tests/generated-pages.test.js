@@ -25,6 +25,14 @@ const documentPaths = {
   terms: "agb"
 };
 
+async function documentMetadata(document, lang) {
+  if (document === "terms") return { version: "1.0.0", date: "2026-07-30" };
+  const source = await readFile(path.join(root, "content", document, `${lang}.md`), "utf8");
+  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  const metadata = match ? parse(match[1]) : {};
+  return { version: String(metadata.version), date: String(metadata.date) };
+}
+
 async function exists(file) {
   try {
     return (await stat(file)).isFile();
@@ -65,8 +73,11 @@ test("every page contains project and version data without placeholders", async 
         if (!project.documents[document].enabled) continue;
         const file = path.join(output, lang, project.project_id, segment, "index.html");
         const html = await readFile(file, "utf8");
-        const expectedDate = "2026-07-30";
-        for (const value of [project.name, project.domain, operator.name, "1.0.0", expectedDate]) {
+        // Version und Datum aus dem Frontmatter der jeweiligen Sprachfassung,
+        // damit ein Versionssprung (z. B. 1.1.0) keinen Testumbau braucht.
+        const { version: expectedVersion, date: expectedDate } =
+          await documentMetadata(document, lang);
+        for (const value of [project.name, project.domain, operator.name, expectedVersion, expectedDate]) {
           assert.ok(html.includes(value), `${file} misses ${value}`);
         }
         assert.doesNotMatch(html, /{{|}}|{%|%}|\[\[[A-Z0-9_.-]+\]\]/);
@@ -171,9 +182,18 @@ test("disabled CaptHook-independent modules do not leak into German pages", asyn
       "utf8"
     );
     if (!project.features.user_accounts) assert.doesNotMatch(privacy, /Benutzerkonten und Anmeldung/);
+    if (!project.features.user_accounts) assert.doesNotMatch(privacy, /CaptHook-Oberfläche/);
     if (!project.features.payments) assert.doesNotMatch(privacy, /Zahlungsabwicklung/);
     if (!project.features.essential_cookies) assert.doesNotMatch(privacy, /<h2>8\. Cookies<\/h2>/);
     if (!project.features.analytics) assert.doesNotMatch(privacy, /<h2[^>]*>.*Analytics.*<\/h2>/);
+    if (!project.features.advertising) {
+      assert.doesNotMatch(privacy, /Google AdSense/);
+      assert.doesNotMatch(privacy, /Data Privacy Framework/);
+    } else {
+      assert.match(privacy, /<h2[^>]*>8a\. Werbung, Cookies und Einwilligung<\/h2>/);
+      assert.match(privacy, /https:\/\/adssettings\.google\.com/);
+      assert.match(privacy, /policies\.google\.com\/technologies\/partner-sites/);
+    }
   }
 });
 

@@ -1,4 +1,15 @@
 capthook:
+  - version: 1.1.0-draft
+    date: 2026-09-29
+    status: draft
+    documents:
+      - privacy
+    summaries:
+      de: "Überarbeitung der gemeinsamen Vorlage (neuer optionaler Werbe-Abschnitt); für dieses Projekt keine inhaltliche Änderung."
+      fr: "Révision du modèle commun (nouvelle section optionnelle sur la publicité) ; aucune modification de contenu pour ce projet."
+      it: "Revisione del modello comune (nuova sezione opzionale sulla pubblicità); nessuna modifica di contenuto per questo progetto."
+      es: "Revisión de la plantilla común (nueva sección opcional sobre publicidad); sin cambios de contenido para este proyecto."
+      en: "Revision of the shared template (new optional advertising section); no change in substance for this project."
   - version: 1.0.0
     date: 2026-07-30
     status: published
@@ -13,6 +24,17 @@ capthook:
       es: Primera versión modular basada en las funciones implementadas de CaptHook.
       en: Initial modular version based on the implemented CaptHook features.
 weedli:
+  - version: 1.1.0-draft
+    date: 2026-09-29
+    status: draft
+    documents:
+      - privacy
+    summaries:
+      de: "Neuer Abschnitt zu Werbung mit Google AdSense, Cookies und Einwilligung; Ergänzungen zu Auslandübermittlung und Aufbewahrung. Projektfremder CaptHook-Hinweis bei den Betroffenenrechten entfernt."
+      fr: "Nouvelle section sur la publicité avec Google AdSense, les cookies et le consentement ; compléments sur les transferts internationaux et la conservation. Mention de CaptHook sans rapport supprimée dans la section sur les droits."
+      it: "Nuova sezione sulla pubblicità con Google AdSense, cookie e consenso; integrazioni su trasferimenti internazionali e conservazione. Rimosso un riferimento a CaptHook non pertinente nella sezione sui diritti."
+      es: "Nueva sección sobre publicidad con Google AdSense, cookies y consentimiento; ampliaciones sobre transferencias internacionales y conservación. Se eliminó una referencia a CaptHook ajena en la sección de derechos."
+      en: "New section on advertising with Google AdSense, cookies and consent; additions on international transfers and retention. Removed an unrelated CaptHook reference from the rights section."
   - version: 1.0.0
     date: 2026-07-30
     status: published
@@ -27,6 +49,17 @@ weedli:
       en: Initial project-specific version for the static Weedli website.
 
 haslbeck:
+  - version: 1.1.0-draft
+    date: 2026-09-29
+    status: draft
+    documents:
+      - privacy
+    summaries:
+      de: "Korrektur: projektfremder Hinweis zu CaptHook bei den Betroffenenrechten entfernt."
+      fr: "Correction : suppression d’une mention de CaptHook sans rapport avec ce projet dans la section sur les droits."
+      it: "Correzione: rimosso un riferimento a CaptHook non pertinente a questo progetto nella sezione sui diritti."
+      es: "Corrección: se eliminó una referencia a CaptHook ajena a este proyecto en la sección de derechos."
+      en: "Correction: removed a reference to CaptHook unrelated to this project from the rights section."
   - version: 1.0.0
     date: 2026-07-30
     status: published

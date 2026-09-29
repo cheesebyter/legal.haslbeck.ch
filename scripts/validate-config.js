@@ -240,7 +240,8 @@ for (const file of projectFiles) {
     "email-delivery",
     "payments",
     "analytics",
-    "essential-cookies"
+    "essential-cookies",
+    "advertising"
   ]);
   for (const moduleId of project.privacy_modules ?? []) {
     if (!modulesRequiringDetails.has(moduleId)) continue;

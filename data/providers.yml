@@ -66,3 +66,14 @@ microsoft-teams-webhooks:
     privacy: https://privacy.microsoft.com/privacystatement
     terms: https://www.microsoft.com/servicesagreement
 
+google-adsense:
+  name: Google Ireland Limited
+  seat: Irland
+  category: advertising
+  external: true
+  purpose: Auslieferung, Messung und – mit Einwilligung – Personalisierung von Werbung über Google AdSense sowie Einwilligungsverwaltung (Google Privacy & Messaging, TCF-zertifiziert). Übermittlung an Google LLC, USA, möglich.
+  links:
+    privacy: https://policies.google.com/privacy
+    partner-sites: https://policies.google.com/technologies/partner-sites
+    ads: https://policies.google.com/technologies/ads
+    ads-settings: https://adssettings.google.com

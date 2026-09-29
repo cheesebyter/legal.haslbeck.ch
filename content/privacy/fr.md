@@ -1,9 +1,9 @@
 ---
-version: 1.0.0
-source_version: 1.0.0
-date: 2026-07-30
-change_reason: Première traduction française des modules de confidentialité CaptHook.
-review_status: approved
+version: 1.1.0-draft
+source_version: 1.1.0-draft
+date: 2026-09-29
+change_reason: "Nouvelle section sur la publicité avec Google AdSense, les cookies et le consentement ; compléments sur les transferts internationaux et la conservation."
+review_status: fachlich-und-rechtlich-zu-pruefen
 ---
 
 {% if "controller" in project.privacy_modules %}
@@ -71,6 +71,48 @@ cookie de langue `capthook_locale` sont utilisés. Aucun cookie d’analyse, de
 suivi ou de publicité n’est utilisé.
 {% endif %}
 
+{% if "advertising" in project.privacy_modules %}
+## 8a. Publicité, cookies et consentement
+
+{{ project.name }} est gratuit et financé par la publicité au moyen de Google
+AdSense. Pour les personnes en Suisse et dans l’EEE, le fournisseur est Google
+Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande, qui agit en
+tant que responsable indépendant.
+
+Google et les fournisseurs tiers agréés par Google utilisent des cookies et des
+technologies similaires, comme le stockage local ou des identifiants
+d’appareil, pour diffuser des annonces, mesurer leur affichage et leur
+efficacité, prévenir la fraude et les abus et – uniquement avec consentement –
+personnaliser les annonces sur la base de visites antérieures de ce site ou
+d’autres sites. Peuvent notamment être traités l’adresse IP, des informations
+sur l’appareil et le navigateur, la page consultée, l’heure, des identifiants
+de cookies et les interactions avec les annonces.
+
+Lors de la première visite, une fenêtre de consentement de Google demande si
+les cookies et les annonces personnalisées peuvent être utilisés. Il s’agit
+d’une plateforme de gestion du consentement certifiée par Google selon le
+Transparency & Consent Framework de l’IAB. Sans consentement, seules des
+annonces non personnalisées ou limitées sont diffusées. Votre choix est
+enregistré sur votre appareil afin que la fenêtre n’apparaisse pas à chaque
+visite.
+
+Le consentement est facultatif et peut être modifié ou retiré à tout moment
+pour l’avenir via le lien « Datenschutzeinstellungen » (paramètres de
+confidentialité) du site ou l’icône de paramètres affichée par Google.
+
+Lorsque le RGPD s’applique, la publicité personnalisée et l’accès non
+essentiel à l’appareil reposent sur le consentement (art. 6, par. 1, let. a
+RGPD) et la diffusion des autres annonces sur l’intérêt légitime à financer le
+service gratuit (art. 6, par. 1, let. f RGPD).
+
+Plus d’informations :
+[Comment Google utilise les données des sites de ses partenaires](https://policies.google.com/technologies/partner-sites?hl=fr)
+et les [Règles de confidentialité de Google](https://policies.google.com/privacy?hl=fr).
+Vous pouvez aussi désactiver les annonces personnalisées de Google dans les
+[paramètres des annonces](https://adssettings.google.com) et celles d’autres
+fournisseurs sur [youronlinechoices.eu](https://www.youronlinechoices.eu).
+{% endif %}
+
 {% if "contact" in project.privacy_modules %}
 ## 9. Contact et assistance
 
@@ -88,6 +130,10 @@ servir à la connexion et Stripe aux abonnements payants.{% endif %}
 {% if "slack-webhooks" in project.providers %}Les destinations choisies peuvent
 recevoir des événements.{% endif %} Les garanties légales applicables sont
 utilisées. Les données ne sont pas vendues.
+
+{% if "google-adsense" in project.providers %}Pour la publicité (section 8a),
+des données peuvent être transférées à Google LLC aux États-Unis. Google LLC
+est certifiée selon l’EU-U.S. et le Swiss-U.S. Data Privacy Framework.{% endif %}
 {% endif %}
 
 {% if "retention-deletion" in project.privacy_modules %}
@@ -97,6 +143,12 @@ Les journaux serveur sont normalement conservés au maximum 30 jours.
 {% if project.features.user_accounts %}Les comptes, pipes, événements,
 destinations et journaux sont conservés jusqu’à leur suppression. Les documents
 de facturation restent pendant la durée légale.{% endif %}
+
+{% if "advertising" in project.privacy_modules %}Les cookies et entrées
+similaires de Google et de fournisseurs tiers ont des durées fixées par chaque
+fournisseur. Votre choix de consentement est conservé jusqu’à ce que vous le
+modifiiez, le supprimiez dans le navigateur ou qu’il vous soit à nouveau
+demandé.{% endif %}
 {% endif %}
 
 {% if "data-security" in project.privacy_modules %}

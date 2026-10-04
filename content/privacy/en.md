@@ -1,9 +1,11 @@
 ---
-version: 1.1.0-draft
-source_version: 1.1.0-draft
-date: 2026-09-29
-change_reason: "New section on advertising with Google AdSense, cookies and consent; additions on international transfers and retention."
-review_status: fachlich-und-rechtlich-zu-pruefen
+version: 1.1.0
+source_version: 1.1.0
+date: 2026-10-04
+change_reason: New section on advertising with Google AdSense, cookies and
+  consent; additions on international transfers and retention. Central contact
+  address for all projects updated to datenschutz@haslbeck.ch.
+review_status: freigegeben
 ---
 
 {% if "controller" in project.privacy_modules %}

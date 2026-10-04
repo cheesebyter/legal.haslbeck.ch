@@ -1,9 +1,10 @@
 ---
-version: 1.0.0
-source_version: 1.0.0
-date: 2026-07-30
-change_reason: Prima traduzione italiana.
-review_status: approved
+version: 1.0.1
+source_version: 1.0.1
+date: 2026-10-04
+change_reason: Indirizzo di contatto centrale per tutti i progetti aggiornato a
+  datenschutz@haslbeck.ch.
+review_status: freigegeben
 ---
 
 ## Responsabile

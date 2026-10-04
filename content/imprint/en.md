@@ -1,9 +1,9 @@
 ---
-version: 1.0.0
-source_version: 1.0.0
-date: 2026-07-30
-change_reason: Initial English translation.
-review_status: approved
+version: 1.0.1
+source_version: 1.0.1
+date: 2026-10-04
+change_reason: Central contact address for all projects updated to datenschutz@haslbeck.ch.
+review_status: freigegeben
 ---
 
 ## Responsible party

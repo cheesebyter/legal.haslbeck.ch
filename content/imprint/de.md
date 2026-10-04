@@ -1,8 +1,9 @@
 ---
-version: 1.0.0
-source_version: 1.0.0
-date: 2026-07-30
-change_reason: Erste zentrale Impressumsfassung für CaptHook.
+version: 1.0.1
+source_version: 1.0.1
+date: 2026-10-04
+change_reason: Zentrale Kontaktadresse für alle Projekte auf
+  datenschutz@haslbeck.ch aktualisiert.
 review_status: freigegeben
 ---
 

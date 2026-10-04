@@ -1,9 +1,13 @@
 ---
-version: 1.1.0-draft
-source_version: 1.1.0-draft
-date: 2026-09-29
-change_reason: "Neuer Abschnitt zu Werbung mit Google AdSense, Cookies und Einwilligung; Ergänzungen zu Auslandübermittlung und Aufbewahrung; CaptHook-Hinweis bei den Betroffenenrechten nur noch bei Projekten mit Benutzerkonten."
-review_status: fachlich-und-rechtlich-zu-pruefen
+version: 1.1.0
+source_version: 1.1.0
+date: 2026-10-04
+change_reason: Neuer Abschnitt zu Werbung mit Google AdSense, Cookies und
+  Einwilligung; Ergänzungen zu Auslandübermittlung und Aufbewahrung;
+  CaptHook-Hinweis bei den Betroffenenrechten nur noch bei Projekten mit
+  Benutzerkonten. Zentrale Kontaktadresse für alle Projekte auf
+  datenschutz@haslbeck.ch aktualisiert.
+review_status: freigegeben
 ---
 
 {% if "controller" in project.privacy_modules %}

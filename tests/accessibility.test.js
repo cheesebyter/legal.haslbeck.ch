@@ -55,7 +55,7 @@ test("documents, changes and fallback pages use the assigned project design", as
     for (const route of [id + "/impressum", "de/" + id + "/datenschutz", "fr/" + id + "/aenderungen"]) {
       const page = await readFile(path.join(root, "_site", route, "index.html"), "utf8");
       assert.ok(page.includes(`data-design="${theme}"`));
-      assert.equal(page.includes(`href="/themes/${theme}.css"`), theme !== "flow100");
+      assert.equal(page.includes(`href="/themes/${theme}.css?v=`), theme !== "flow100");
       assert.doesNotMatch(page, /<script|(?:src|href)="https?:[^"]+\.(?:css|woff2|js|png)"/);
       if (route.startsWith("fr/")) assert.match(page, /hreflang="fr" aria-current="page"/);
     }
@@ -74,10 +74,18 @@ test("Weedli branding follows the theme on every language and fallback route", a
     }
     for (const route of routes) {
       const page = await readFile(path.join(root, "_site", route, "index.html"), "utf8");
-      assert.equal(page.includes('href="/themes/weedli.css"'), branded, route);
+      assert.equal(page.includes('href="/themes/weedli.css?v='), branded, route);
       assert.equal(page.includes('href="/assets/weedli.svg"'), branded, route);
       assert.equal(page.includes('class="brand" href="https://weedli.ch/"'), branded, route);
       assert.equal(page.includes('/assets/Logo_mit_Wortmarke.png'), !branded, route);
     }
+  }
+});
+
+test("print logos stay hidden without CSS and stylesheets use versioned URLs", async () => {
+  for (const route of ["", "de/weedli/datenschutz", "de/haslbeck/impressum", "fr/capthook/agb"]) {
+    const page = await readFile(path.join(root, "_site", route, "index.html"), "utf8");
+    assert.match(page, /class="print-logo" hidden/);
+    assert.match(page, /href="\/styles\.css\?v=[a-f0-9]{12}"/);
   }
 });

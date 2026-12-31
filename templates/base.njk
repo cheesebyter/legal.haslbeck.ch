@@ -16,9 +16,9 @@
     {% endif %}
     {% set item = pageContext.project or project %}
     {% set theme = designs | designFor(item.project_id) %}
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="{{ 'styles.css' | stylesheetUrl }}">
     {% if theme == "weedli" %}<link rel="icon" href="/assets/weedli.svg" type="image/svg+xml">
-    {% endif %}{% if theme != "flow100" %}<link rel="stylesheet" media="screen" href="/themes/{{ theme }}.css">{% endif %}
+    {% endif %}{% if theme != "flow100" %}<link rel="stylesheet" media="screen" href="{{ ('themes/' + theme + '.css') | stylesheetUrl }}">{% endif %}
   </head>
   <body data-design="{{ theme }}">
     <a class="skip-link" href="#main-content">{{ ui[lang].skip }}</a>
@@ -44,7 +44,7 @@
       </div>
     </header>
     <main id="main-content" class="{% if item %}legal-document{% else %}overview{% endif %}">
-      {% if theme == "weedli" %}<div class="print-logo"><img src="/assets/weedli.svg" width="28" height="28" alt=""> weedli.ch</div>{% else %}<img class="print-logo" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">{% endif %}
+      {% if theme == "weedli" %}<div class="print-logo" hidden><img src="/assets/weedli.svg" width="28" height="28" alt=""> weedli.ch</div>{% else %}<img class="print-logo" hidden width="160" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">{% endif %}
       {% if item %}
         <nav class="links" aria-label="{{ ui[lang].documents }}">{% include "links.njk" %}</nav>
       {% endif %}

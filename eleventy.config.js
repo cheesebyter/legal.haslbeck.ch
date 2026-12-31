@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { designFor } from "./scripts/design.js";
 import { parse } from "yaml";
 import { readFile } from "node:fs/promises";
@@ -40,6 +42,12 @@ export default function (eleventyConfig) {
     return result;
   });
   eleventyConfig.addFilter("designFor", designFor);
+  // Neue CSS-Versionen vor Ablauf des Browser-Caches laden.
+  eleventyConfig.addFilter("stylesheetUrl", (path) => {
+    const css = readFileSync(new URL("public/" + path, import.meta.url), "utf8");
+    const version = createHash("sha256").update(css.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
+    return "/" + path + "?v=" + version;
+  });
   eleventyConfig.addPassthroughCopy({ public: "/" });
   eleventyConfig.addPassthroughCopy({ archives: "/" });
   eleventyConfig.addFilter("projectEmail", projectEmail);

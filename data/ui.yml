@@ -1,4 +1,10 @@
 de:
+  light: Hell
+  dark: Dunkel
+  documents: Rechtstexte
+  privacy_short: Datenschutz
+  terms_short: AGB
+  top: Nach oben
   imprint: Impressum
   privacy: Datenschutzerklärung
   responsible: Verantwortlich
@@ -17,6 +23,12 @@ de:
   terms_draft_notice: Entwurf – diese Fassung ist noch nicht fachlich und rechtlich freigegeben.
   german_terms_link: Deutsche AGB-Fassung
 fr:
+  light: Clair
+  dark: Sombre
+  documents: Documents juridiques
+  privacy_short: Confidentialité
+  terms_short: CGV
+  top: Haut de page
   imprint: Mentions légales
   privacy: Politique de confidentialité
   responsible: Responsable
@@ -35,6 +47,12 @@ fr:
   terms_draft_notice: Projet – cette version n’a pas encore fait l’objet d’une validation professionnelle et juridique.
   german_terms_link: Version allemande des conditions générales
 it:
+  light: Chiaro
+  dark: Scuro
+  documents: Documenti legali
+  privacy_short: Privacy
+  terms_short: CGC
+  top: Torna su
   imprint: Note legali
   privacy: Informativa sulla privacy
   responsible: Responsabile
@@ -53,6 +71,12 @@ it:
   terms_draft_notice: Bozza – questa versione non è ancora stata verificata professionalmente e legalmente.
   german_terms_link: Versione tedesca delle condizioni generali
 es:
+  light: Claro
+  dark: Oscuro
+  documents: Documentos legales
+  privacy_short: Privacidad
+  terms_short: Condiciones
+  top: Volver arriba
   imprint: Aviso legal
   privacy: Política de privacidad
   responsible: Responsable
@@ -71,6 +95,12 @@ es:
   terms_draft_notice: Borrador – esta versión aún no ha sido revisada profesional y jurídicamente.
   german_terms_link: Versión alemana de las condiciones generales
 en:
+  light: Light
+  dark: Dark
+  documents: Legal documents
+  privacy_short: Privacy
+  terms_short: Terms
+  top: Back to top
   imprint: Legal notice
   privacy: Privacy policy
   responsible: Responsible party

@@ -1,0 +1,8 @@
+{% set root = "/" + lang + "/" + item.project_id + "/" %}
+{% macro entry(type, path, icon, label) %}
+  <a class="{{ icon }}" href="{{ root }}{{ path }}"{% if type == document_type %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endmacro %}
+{% if item.documents.imprint.enabled %}{{ entry("imprint", "impressum", "info", ui[lang].imprint) }}{% endif %}
+{% if item.documents.privacy.enabled %}{{ entry("privacy", "datenschutz", "shield", ui[lang].privacy_short) }}{% endif %}
+{% if item.documents.terms.enabled %}{{ entry("terms", "agb", "file", ui[lang].terms_short) }}{% endif %}
+{{ entry("changelog", "aenderungen", "history", ui[lang].changelog) }}

@@ -14,27 +14,40 @@
       {% endfor %}
       <link rel="alternate" hreflang="x-default" href="{{ site.base_url }}/de/{{ pageContext.project.project_id }}/{% if document_type == 'imprint' %}impressum{% elif document_type == 'privacy' %}datenschutz{% elif document_type == 'terms' %}agb{% else %}aenderungen{% endif %}">
     {% endif %}
+    {% set item = pageContext.project or project %}
+    {% set theme = designs | designFor(item.project_id) %}
     <link rel="stylesheet" href="/styles.css">
+    {% if theme != "flow100" %}<link rel="stylesheet" media="screen" href="/themes/{{ theme }}.css">{% endif %}
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">{{ ui[lang].skip | default("Zum Inhalt springen") }}</a>
+  <body data-design="{{ theme }}">
+    <a class="skip-link" href="#main-content">{{ ui[lang].skip }}</a>
     <header class="site-header">
-      <a class="brand" href="/">{{ site.name }}</a>
+      <div class="bar">
+        <a class="brand" href="/"><img src="/assets/Signet_Rot.png" width="36" height="36" alt="">{{ site.name }}</a>
+        {% if pageContext and document_type %}
+          <nav class="language-switcher" aria-label="{{ ui[lang].language_label }}">
+            {% for code in pageLanguages %}
+              <a href="/{{ code }}/{{ item.project_id }}/{% if document_type == 'imprint' %}impressum{% elif document_type == 'privacy' %}datenschutz{% elif document_type == 'terms' %}agb{% else %}aenderungen{% endif %}"
+                 lang="{{ code }}" hreflang="{{ code }}"{% if code == lang %} aria-current="page"{% endif %}>{{ code | upper }}</a>
+            {% endfor %}
+          </nav>
+        {% endif %}
+        <div class="modes">
+          <label title="{{ ui[lang].dark }}"><input type="radio" name="mode" aria-label="{{ ui[lang].dark }}" checked autocomplete="off"><span class="moon" aria-hidden="true"></span></label>
+          <label title="{{ ui[lang].light }}"><input type="radio" name="mode" id="light" aria-label="{{ ui[lang].light }}" autocomplete="off"><span class="sun" aria-hidden="true"></span></label>
+        </div>
+      </div>
     </header>
-    <main id="main-content" class="legal-document">
-      {% if pageContext and document_type %}
-        <nav class="language-switcher" aria-label="{{ ui[lang].language_label }}">
-          {% for code in pageLanguages %}
-            <a href="/{{ code }}/{{ pageContext.project.project_id }}/{% if document_type == 'imprint' %}impressum{% elif document_type == 'privacy' %}datenschutz{% elif document_type == 'terms' %}agb{% else %}aenderungen{% endif %}"
-               lang="{{ code }}"
-               {% if code == legalPage.lang %}aria-current="page"{% endif %}>{{ code | upper }}</a>
-          {% endfor %}
-        </nav>
+    <main id="main-content" class="{% if item %}legal-document{% else %}overview{% endif %}">
+      <img class="print-logo" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">
+      {% if item %}
+        <nav class="links" aria-label="{{ ui[lang].documents }}">{% include "links.njk" %}</nav>
       {% endif %}
       {{ content | safe }}
     </main>
     <footer class="site-footer">
-      <p>Verantwortlich: {{ operator.name }}</p>
+      <p>{{ ui[lang].responsible }} · {{ operator.name }}</p>
+      {% if item %}<a class="top" href="#main-content">{{ ui[lang].top }}</a>{% endif %}
     </footer>
   </body>
 </html>

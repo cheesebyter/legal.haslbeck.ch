@@ -1,26 +1,21 @@
 ---
-title: Legal Haslbeck
-description: Zentrale Rechtstexte der Projekte von Andreas Haslbeck
+layout: base.njk
+lang: de
+title: Rechtstexte
+description: Impressum, Datenschutz und Vertragsbedingungen der Projekte von Andreas Haslbeck
 permalink: index.html
 ---
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ description }}">
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="/styles.css">
-  </head>
-  <body>
-    <main>
-      <h1>{{ title }}</h1>
-      <p>
-        Hier werden Impressum, Datenschutzerklärung und – sofern aktiviert –
-        Allgemeine Geschäftsbedingungen der Haslbeck-Projekte zentral
-        bereitgestellt.
-      </p>
-      <p>Die projektspezifischen Dokumente werden derzeit eingerichtet.</p>
-    </main>
-  </body>
-</html>
+<div class="intro">
+  <p class="eyebrow">Andreas Haslbeck</p>
+  <h1>Rechtstexte</h1>
+  <p>Wähle ein Projekt und ein Dokument. Die Sprache kannst du im Dokument wechseln.</p>
+</div>
+<div class="directory">
+  {% for item in projects %}
+    <section>
+      <h2>{{ item.name }}</h2>
+      <p>{{ item.domain }}</p>
+      <div class="links">{% include "links.njk" %}</div>
+    </section>
+  {% endfor %}
+</div>

@@ -9,6 +9,36 @@ Deutsch ist die inhaltliche Ausgangsfassung und verbindliche Vertragssprache.
 Französisch, Italienisch, Spanisch und Englisch werden als versionierte
 Übersetzungen geführt.
 
+## Design pro Website
+
+Alle Projekte verwenden zunächst FLOW100. Die [Zuordnung](data/designs.yml)
+nutzt die Projekt-ID aus `projects/*.yml` und gilt für alle Sprachen, aktuelle
+Dokumente, Änderungsprotokolle und deutsche Kurz-URLs. Die Startseite und
+Projekte ohne Eintrag verwenden `default`.
+
+Für die mitgelieferte blaue Variante nur bei Weedli genügt folgende Zuordnung
+in `data/designs.yml`.
+
+```yaml
+default: flow100
+projects:
+  weedli: schlicht
+```
+
+1. Für eine weitere Variante [schlicht.css](public/themes/schlicht.css) nach
+   `public/themes/mein-design.css` kopieren. Der Name darf Kleinbuchstaben,
+   Ziffern und Bindestriche enthalten und beginnt mit einem Buchstaben.
+2. Farben, Eckenradius und Textbreite für beide Farbmodi anpassen.
+   Nur abweichende Variablen sind nötig. Die Basis ist [styles.css](public/styles.css).
+3. Der Projekt-ID den Namen `mein-design` ohne Dateiendung zuweisen.
+   Mit `npm test` neu bauen und über `npm run dev` beide Modi prüfen.
+
+Schriften, Logos, Icons und Stylesheets liegen unter `public/`. Der Wechsel
+zwischen Hell und Dunkel funktioniert ohne JavaScript und ohne Speicherung.
+Beim Öffnen eines neuen Dokuments startet die Ansicht wieder dunkel.
+Projektvarianten gelten nur am Bildschirm. Im Druck gilt die helle Vorlage.
+Archivierte AGB behalten ihr unverändertes HTML mit dem gemeinsamen Basis-CSS.
+
 ## Verzeichnisstruktur
 
 - `data/`: zentrale Betreiber- und Dienstleisterdaten

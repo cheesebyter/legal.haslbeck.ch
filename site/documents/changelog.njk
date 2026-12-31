@@ -15,7 +15,7 @@ eleventyComputed:
 <article>
   <header>
     <p class="eyebrow">{{ changelogPage.project.name }} · {{ changelogPage.project.domain }}</p>
-    <h1>{{ ui[changelogPage.lang].changelog_title }}</h1>
+    <h1>{{ ui[changelogPage.lang].changelog_title | replace("Änderungsprotokoll", "Änderungs&shy;protokoll") | safe }}</h1>
     <p>{{ ui[changelogPage.lang].changelog_intro }}</p>
   </header>
 

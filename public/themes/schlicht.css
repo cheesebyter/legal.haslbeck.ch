@@ -1,0 +1,23 @@
+/* Optionale Variante mit ruhigen Blautönen und schmalerem Satzspiegel. */
+:root {
+  --brand: #2666a7;
+  --link: #96cdff;
+  --accent: #bcdfff;
+  --paper: #182230;
+  --background: #101823;
+  --ink: #f1f6ff;
+  --muted: #b1c4da;
+  --line: #43566b;
+  --subtle: #243346;
+  --radius: 10px;
+  --measure: 46rem;
+}
+:root:has(#light:checked) {
+  --link: #114f87;
+  --background: #f1f6fa;
+  --ink: #132a40;
+  --muted: #495f75;
+  --line: #c1d1df;
+  --subtle: #e4effa;
+  --paper: white;
+}

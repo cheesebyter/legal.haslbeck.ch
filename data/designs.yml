@@ -1,0 +1,7 @@
+# IDs aus projects/*.yml. Ohne Eintrag gilt default.
+# Für eine eigene Variante z. B. weedli: schlicht setzen.
+default: flow100
+projects:
+  haslbeck: flow100
+  capthook: flow100
+  weedli: flow100

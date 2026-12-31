@@ -1,3 +1,5 @@
+import { parse } from "yaml";
+import { designFor } from "../scripts/design.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -36,3 +38,26 @@ test("responsive and print safeguards are present", () => {
   assert.doesNotMatch(css, /white-space:\s*nowrap/);
 });
 
+
+test("project designs support defaults and only existing local variants", () => {
+  const config = { default: "flow100", projects: { weedli: "schlicht" } };
+  assert.equal(designFor(config, "haslbeck"), "flow100");
+  assert.equal(designFor(config, "weedli"), "schlicht");
+  for (const value of ["../styles", "https://example.org", "missing-theme"]) {
+    assert.throws(() => designFor({ default: value }), /Unbekanntes Design/);
+  }
+});
+
+test("documents, changes and fallback pages use the assigned project design", async () => {
+  const designs = parse(await readFile(path.join(root, "data/designs.yml"), "utf8"));
+  for (const id of ["capthook", "haslbeck", "weedli"]) {
+    const theme = designFor(designs, id);
+    for (const route of [id + "/impressum", "de/" + id + "/datenschutz", "fr/" + id + "/aenderungen"]) {
+      const page = await readFile(path.join(root, "_site", route, "index.html"), "utf8");
+      assert.ok(page.includes(`data-design="${theme}"`));
+      assert.equal(page.includes(`href="/themes/${theme}.css"`), theme !== "flow100");
+      assert.doesNotMatch(page, /<script|(?:src|href)="https?:[^"]+\.(?:css|woff2|js|png)"/);
+      if (route.startsWith("fr/")) assert.match(page, /hreflang="fr" aria-current="page"/);
+    }
+  }
+});

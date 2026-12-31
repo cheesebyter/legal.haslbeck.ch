@@ -1,3 +1,4 @@
+import { designFor } from "./scripts/design.js";
 import { parse } from "yaml";
 import { readFile } from "node:fs/promises";
 import MarkdownIt from "markdown-it";
@@ -38,6 +39,7 @@ export default function (eleventyConfig) {
     }
     return result;
   });
+  eleventyConfig.addFilter("designFor", designFor);
   eleventyConfig.addPassthroughCopy({ public: "/" });
   eleventyConfig.addPassthroughCopy({ archives: "/" });
   eleventyConfig.addFilter("projectEmail", projectEmail);

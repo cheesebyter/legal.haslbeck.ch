@@ -15,7 +15,7 @@ eleventyComputed:
 <article>
   <header>
     <p class="eyebrow">{{ legalPage.project.name }} · {{ legalPage.project.domain }}</p>
-    <h1>{{ ui[legalPage.lang].privacy }}</h1>
+    <h1>{{ ui[legalPage.lang].privacy | replace("Datenschutzerklärung", "Datenschutz&shy;erklärung") | safe }}</h1>
   </header>
 
   {% renderLegalMarkdown "content/privacy/" + legalPage.lang + ".md", legalPage.project, operator %}
@@ -29,6 +29,5 @@ eleventyComputed:
 
   <footer class="document-meta">
     <p>{{ ui[legalPage.lang].version }} {{ documentMetadata.privacy[legalPage.lang].version }} · {{ ui[legalPage.lang].date }} {{ documentMetadata.privacy[legalPage.lang].date }}</p>
-    <p><a href="/{{ legalPage.lang }}/{{ legalPage.project.project_id }}/aenderungen">{{ ui[legalPage.lang].changelog }}</a></p>
   </footer>
 </article>

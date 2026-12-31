@@ -16,9 +16,9 @@ eleventyComputed:
   <header>
     <p class="eyebrow">{{ termsPage.project.name }} · {{ termsPage.project.domain }}</p>
     <h1>{{ ui[termsPage.lang].terms }}</h1>
-    <p class="language-notice">
-      {{ ui[termsPage.lang].terms_draft_notice }}
-    </p>
+    {% if "draft" in termsPage.project.terms_config.document_version %}
+      <p class="language-notice">{{ ui[termsPage.lang].terms_draft_notice }}</p>
+    {% endif %}
   </header>
 
   {% renderTermsModules termsPage.project, operator, termsPage.lang %}

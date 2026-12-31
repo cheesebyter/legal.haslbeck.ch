@@ -160,9 +160,12 @@ test("terms page template uses modular rendering and links privacy", async () =>
     "utf8"
   );
   assert.match(template, /renderTermsModules termsPage\.project, operator, termsPage\.lang/);
+  const ui = parse(await readFile(new URL("../data/ui.yml", import.meta.url), "utf8"));
   for (const lang of ["de", "fr", "it", "es", "en"]) {
     const html = await readFile(new URL(`../_site/${lang}/capthook/agb/index.html`, import.meta.url), "utf8");
     assert.ok(html.includes(`href="/${lang}/capthook/datenschutz"`));
+    assert.equal(html.includes(ui[lang].terms_draft_notice), baseProject.terms_config.document_version.includes("draft"));
+    if (lang !== "de") assert.ok(html.includes(ui[lang].german_notice));
   }
   assert.match(template, /terms_draft_notice/);
   assert.match(template, /german_notice/);

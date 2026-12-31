@@ -17,13 +17,18 @@
     {% set item = pageContext.project or project %}
     {% set theme = designs | designFor(item.project_id) %}
     <link rel="stylesheet" href="/styles.css">
-    {% if theme != "flow100" %}<link rel="stylesheet" media="screen" href="/themes/{{ theme }}.css">{% endif %}
+    {% if theme == "weedli" %}<link rel="icon" href="/assets/weedli.svg" type="image/svg+xml">
+    {% endif %}{% if theme != "flow100" %}<link rel="stylesheet" media="screen" href="/themes/{{ theme }}.css">{% endif %}
   </head>
   <body data-design="{{ theme }}">
     <a class="skip-link" href="#main-content">{{ ui[lang].skip }}</a>
     <header class="site-header">
       <div class="bar">
-        <a class="brand" href="/"><img src="/assets/Signet_Rot.png" width="36" height="36" alt="">{{ site.name }}</a>
+        {% if theme == "weedli" %}<a class="brand" href="https://weedli.ch/">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 11h14M9 16h14M9 21h8"/></svg>
+          <span>weedli<span class="tld">.ch</span></span>
+        </a>
+        {% else %}<a class="brand" href="/"><img src="/assets/Signet_Rot.png" width="36" height="36" alt="">{{ site.name }}</a>{% endif %}
         {% if pageContext and document_type %}
           <nav class="language-switcher" aria-label="{{ ui[lang].language_label }}">
             {% for code in pageLanguages %}
@@ -39,7 +44,7 @@
       </div>
     </header>
     <main id="main-content" class="{% if item %}legal-document{% else %}overview{% endif %}">
-      <img class="print-logo" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">
+      {% if theme == "weedli" %}<div class="print-logo"><img src="/assets/weedli.svg" width="28" height="28" alt=""> weedli.ch</div>{% else %}<img class="print-logo" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">{% endif %}
       {% if item %}
         <nav class="links" aria-label="{{ ui[lang].documents }}">{% include "links.njk" %}</nav>
       {% endif %}
@@ -47,7 +52,8 @@
     </main>
     <footer class="site-footer">
       <p>{{ ui[lang].responsible }} · {{ operator.name }}</p>
-      {% if item %}<a class="top" href="#main-content">{{ ui[lang].top }}</a>{% endif %}
+      {% if theme == "weedli" %}<a class="legal-home" href="/">{{ site.name }}</a>
+      {% endif %}{% if item %}<a class="top" href="#main-content">{{ ui[lang].top }}</a>{% endif %}
     </footer>
   </body>
 </html>

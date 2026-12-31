@@ -11,18 +11,18 @@ Französisch, Italienisch, Spanisch und Englisch werden als versionierte
 
 ## Design pro Website
 
-Alle Projekte verwenden zunächst FLOW100. Die [Zuordnung](data/designs.yml)
+Haslbeck und CaptHook verwenden FLOW100, Weedli das eigene [Weedli-Design](public/themes/weedli.css). Die [Zuordnung](data/designs.yml)
 nutzt die Projekt-ID aus `projects/*.yml` und gilt für alle Sprachen, aktuelle
 Dokumente, Änderungsprotokolle und deutsche Kurz-URLs. Die Startseite und
 Projekte ohne Eintrag verwenden `default`.
 
-Für die mitgelieferte blaue Variante nur bei Weedli genügt folgende Zuordnung
-in `data/designs.yml`.
+Die Zuordnung für Weedli aktiviert auch die lokale Wortmarke und das Favicon.
+Mit `weedli: flow100` lässt sich das Standarddesign wiederherstellen.
 
 ```yaml
 default: flow100
 projects:
-  weedli: schlicht
+  weedli: weedli
 ```
 
 1. Für eine weitere Variante [schlicht.css](public/themes/schlicht.css) nach
@@ -36,7 +36,7 @@ projects:
 Schriften, Logos, Icons und Stylesheets liegen unter `public/`. Der Wechsel
 zwischen Hell und Dunkel funktioniert ohne JavaScript und ohne Speicherung.
 Beim Öffnen eines neuen Dokuments startet die Ansicht wieder dunkel.
-Projektvarianten gelten nur am Bildschirm. Im Druck gilt die helle Vorlage.
+Projektvarianten gelten nur am Bildschirm. Im Druck gilt die helle Vorlage mit dem jeweiligen Logo.
 Archivierte AGB behalten ihr unverändertes HTML mit dem gemeinsamen Basis-CSS.
 
 ## Verzeichnisstruktur

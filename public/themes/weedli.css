@@ -1,0 +1,60 @@
+/* Lokale Weedli-Palette und Typografie aus www/assets/site.css. */
+:root {
+  --background: #0f1115;
+  --paper: #171a21;
+  --ink: #f3f4f6;
+  --muted: #a3a9b6;
+  --line: #262b35;
+  --accent: #6d95ff;
+  --hover: #8eadff;
+  --subtle: #1b2440;
+  --on-accent: #0b1020;
+  --brand: var(--accent);
+  --link: var(--accent);
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: var(--font-body);
+  --radius: 10px;
+  --measure: 52rem;
+}
+:root:has(#light:checked) {
+  --background: #f7f8fa;
+  --paper: #fff;
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #e5e7eb;
+  --accent: #1d4ed8;
+  --hover: #1e40af;
+  --subtle: #e8eefc;
+  --on-accent: #fff;
+  --brand: var(--accent);
+  --link: var(--accent);
+  --shadow: 0 1px 2px rgb(17 24 39 / 5%), 0 4px 14px rgb(17 24 39 / 5%);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: var(--font-body);
+  --radius: 10px;
+}
+body { background: linear-gradient(120deg, var(--subtle), var(--background) 80%) no-repeat 0 0 / 100% 26rem, var(--background); }
+.bar, .site-footer { width: min(100% - 32px, 928px); }
+.bar { padding-block: 10px; }
+.brand { font: 700 1.15rem var(--font-body); letter-spacing: -.01em; gap: 10px; }
+.brand rect { fill: var(--accent); }
+.brand path { fill: none; stroke: var(--on-accent); stroke-width: 2.6; stroke-linecap: round; }
+.tld { color: var(--muted); font-weight: 500; }
+.legal-document { border-radius: 14px; box-shadow: var(--shadow); }
+.legal-document .links a { font-weight: 500; }
+.links a[aria-current] { color: var(--accent); font-weight: 650; box-shadow: none; }
+.eyebrow { font-size: .9rem; font-weight: 650; color: var(--accent); }
+.eyebrow::before { display: none; }
+h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); letter-spacing: -.015em; }
+article a:hover, .site-footer a:hover { color: var(--hover); }
+.language-notice { border-radius: var(--radius); }
+.site-footer .legal-home { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.legal-home::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: url(../assets/file.svg) center / contain no-repeat; }
+@media (max-width: 36rem) {
+  .legal-document { border-radius: 0; box-shadow: none; }
+  .site-footer { gap: 12px; }
+  .site-footer p { width: 100%; margin-bottom: 0; }
+  .site-footer .legal-home { margin-left: 0; }
+}

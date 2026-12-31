@@ -61,3 +61,23 @@ test("documents, changes and fallback pages use the assigned project design", as
     }
   }
 });
+
+test("Weedli branding follows the theme on every language and fallback route", async () => {
+  const designs = parse(await readFile(path.join(root, "data/designs.yml"), "utf8"));
+  for (const id of ["weedli", "haslbeck", "capthook"]) {
+    const branded = designFor(designs, id) === "weedli";
+    const routes = [id + "/impressum", id + "/datenschutz"];
+    for (const lang of ["de", "fr", "it", "es", "en"]) {
+      for (const slug of ["impressum", "datenschutz", "aenderungen"]) {
+        routes.push(`${lang}/${id}/${slug}`);
+      }
+    }
+    for (const route of routes) {
+      const page = await readFile(path.join(root, "_site", route, "index.html"), "utf8");
+      assert.equal(page.includes('href="/themes/weedli.css"'), branded, route);
+      assert.equal(page.includes('href="/assets/weedli.svg"'), branded, route);
+      assert.equal(page.includes('class="brand" href="https://weedli.ch/"'), branded, route);
+      assert.equal(page.includes('/assets/Logo_mit_Wortmarke.png'), !branded, route);
+    }
+  }
+});

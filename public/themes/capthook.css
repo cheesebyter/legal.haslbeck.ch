@@ -1,0 +1,62 @@
+/* CaptHook: lokale Schriften und Textur, helle Variante für Legal. */
+@font-face { font-family: "Pirata One"; font-display: swap; src: url("../assets/capthook/pirata-one-400.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English SC"; font-display: swap; src: url("../assets/capthook/im-fell-english-sc-400.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("../assets/capthook/alegreya-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("../assets/capthook/alegreya-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("../assets/capthook/alegreya-sans-700.woff2") format("woff2"); }
+
+:root {
+  --background: #0f1115;
+  --paper: #171a21;
+  --ink: #e6e8eb;
+  --muted: #9aa1ac;
+  --line: #2a2e38;
+  --subtle: #222b40;
+  --accent: #5b8cff;
+  --link: #91afff;
+  --brand: var(--accent);
+  --on-accent: #090e1a;
+  --veil: rgb(15 17 21 / 62%);
+}
+:root:has(#light:checked) {
+  --background: #f5f3ef;
+  --paper: #fffefa;
+  --ink: #171a21;
+  --muted: #545c6b;
+  --line: #d8dbe1;
+  --subtle: #e8effe;
+  --accent: #274da1;
+  --link: #214894;
+  --brand: var(--accent);
+  --on-accent: white;
+  --veil: rgb(250 248 243 / 92%);
+}
+body {
+  --font-head: "IM Fell English SC", Georgia, serif;
+  --font-body: "Alegreya Sans", sans-serif;
+  --radius: 7px;
+  font-size: 18px;
+  background: linear-gradient(var(--veil), var(--veil)), url("../assets/capthook/background-ananas.png") var(--background);
+  background-attachment: fixed;
+}
+.site-header { background: color-mix(in srgb, var(--background) 94%, transparent); }
+.brand, h1 { font-family: "Pirata One", Georgia, serif; font-weight: 400; letter-spacing: .02em; }
+.brand { font-size: 1.8rem; }
+.brand img { border-radius: 4px; }
+:root:not(:has(#light:checked)) .brand img { mix-blend-mode: screen; }
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h2, h3, h4 { font-weight: 400; letter-spacing: .03em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); }
+.legal-document { box-shadow: 0 10px 36px rgb(0 0 0 / 14%); border-radius: 12px; }
+.eyebrow, .links a, .language-switcher a, .site-footer, .document-meta, .clause-meta { font-family: Inter, sans-serif; }
+.eyebrow::before { display: none; }
+.language-notice { font-size: 1rem; font-weight: 500; }
+.site-footer { width: min(94%, var(--measure)); }
+.legal-home { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.legal-home::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: url(../assets/file.svg) center / contain no-repeat; }
+@media (max-width: 36rem) {
+  .legal-document { border-radius: 0; }
+  .site-footer { gap: 10px; }
+  .site-footer p { width: 100%; margin-bottom: 0; }
+  .legal-home { margin-left: 0; }
+}

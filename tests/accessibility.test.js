@@ -62,13 +62,16 @@ test("documents, changes and fallback pages use the assigned project design", as
   }
 });
 
-test("Weedli branding follows the theme on every language and fallback route", async () => {
+test("Project branding follows the theme on every language and fallback route", async () => {
   const designs = parse(await readFile(path.join(root, "data/designs.yml"), "utf8"));
   for (const id of ["weedli", "haslbeck", "capthook"]) {
-    const branded = designFor(designs, id) === "weedli";
+    const theme = designFor(designs, id);
+    const branded = theme === "weedli";
     const routes = [id + "/impressum", id + "/datenschutz"];
     for (const lang of ["de", "fr", "it", "es", "en"]) {
-      for (const slug of ["impressum", "datenschutz", "aenderungen"]) {
+      const slugs = ["impressum", "datenschutz", "aenderungen"];
+      if (id === "capthook") slugs.push("agb");
+      for (const slug of slugs) {
         routes.push(`${lang}/${id}/${slug}`);
       }
     }
@@ -77,7 +80,10 @@ test("Weedli branding follows the theme on every language and fallback route", a
       assert.equal(page.includes('href="/themes/weedli.css?v='), branded, route);
       assert.equal(page.includes('href="/assets/weedli.svg"'), branded, route);
       assert.equal(page.includes('class="brand" href="https://weedli.ch/"'), branded, route);
-      assert.equal(page.includes('/assets/Logo_mit_Wortmarke.png'), !branded, route);
+      assert.equal(page.includes('/assets/Logo_mit_Wortmarke.png'), !["weedli", "capthook"].includes(theme), route);
+      assert.equal(page.includes('href="/themes/capthook.css?v='), theme === "capthook", route);
+      assert.equal(page.includes('class="brand" href="https://capthook.ch/"'), theme === "capthook", route);
+      assert.equal(page.includes('/assets/capthook/logo.webp'), theme === "capthook", route);
     }
   }
 });

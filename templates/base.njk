@@ -18,6 +18,7 @@
     {% set theme = designs | designFor(item.project_id) %}
     <link rel="stylesheet" href="{{ 'styles.css' | stylesheetUrl }}">
     {% if theme == "weedli" %}<link rel="icon" href="/assets/weedli.svg" type="image/svg+xml">
+    {% elif theme == "capthook" %}<link rel="icon" href="/assets/capthook/logo.webp" type="image/webp">
     {% endif %}{% if theme != "flow100" %}<link rel="stylesheet" media="screen" href="{{ ('themes/' + theme + '.css') | stylesheetUrl }}">{% endif %}
   </head>
   <body data-design="{{ theme }}">
@@ -28,6 +29,7 @@
           <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 11h14M9 16h14M9 21h8"/></svg>
           <span>weedli<span class="tld">.ch</span></span>
         </a>
+        {% elif theme == "capthook" %}<a class="brand" href="https://capthook.ch/"><img src="/assets/capthook/logo.webp" width="36" height="36" alt="">CaptHook</a>
         {% else %}<a class="brand" href="/"><img src="/assets/Signet_Rot.png" width="36" height="36" alt="">{{ site.name }}</a>{% endif %}
         {% if pageContext and document_type %}
           <nav class="language-switcher" aria-label="{{ ui[lang].language_label }}">
@@ -44,7 +46,7 @@
       </div>
     </header>
     <main id="main-content" class="{% if item %}legal-document{% else %}overview{% endif %}">
-      {% if theme == "weedli" %}<div class="print-logo" hidden><img src="/assets/weedli.svg" width="28" height="28" alt=""> weedli.ch</div>{% else %}<img class="print-logo" hidden width="160" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">{% endif %}
+      {% if theme == "weedli" %}<div class="print-logo" hidden><img src="/assets/weedli.svg" width="28" height="28" alt=""> weedli.ch</div>{% elif theme == "capthook" %}<div class="print-logo" hidden><img src="/assets/capthook/logo.webp" width="28" height="28" alt=""> CaptHook</div>{% else %}<img class="print-logo" hidden width="160" src="/assets/Logo_mit_Wortmarke.png" alt="FLOW100">{% endif %}
       {% if item %}
         <nav class="links" aria-label="{{ ui[lang].documents }}">{% include "links.njk" %}</nav>
       {% endif %}
@@ -52,7 +54,7 @@
     </main>
     <footer class="site-footer">
       <p>{{ ui[lang].responsible }} · {{ operator.name }}</p>
-      {% if theme == "weedli" %}<a class="legal-home" href="/">{{ site.name }}</a>
+      {% if theme in ["weedli", "capthook"] %}<a class="legal-home" href="/">{{ site.name }}</a>
       {% endif %}{% if item %}<a class="top" href="#main-content">{{ ui[lang].top }}</a>{% endif %}
     </footer>
   </body>

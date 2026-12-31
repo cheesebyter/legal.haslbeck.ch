@@ -11,7 +11,8 @@ Französisch, Italienisch, Spanisch und Englisch werden als versionierte
 
 ## Design pro Website
 
-Haslbeck und CaptHook verwenden FLOW100, Weedli das eigene [Weedli-Design](public/themes/weedli.css). Die [Zuordnung](data/designs.yml)
+Haslbeck verwendet FLOW100. [CaptHook](public/themes/capthook.css) und [Weedli](public/themes/weedli.css) haben eigene Designs.
+Die lokalen CaptHook-Schriften mit Lizenzen, das Wappen und das Hintergrundmuster liegen in `public/assets/capthook/`. Die [Zuordnung](data/designs.yml)
 nutzt die Projekt-ID aus `projects/*.yml` und gilt für alle Sprachen, aktuelle
 Dokumente, Änderungsprotokolle und deutsche Kurz-URLs. Die Startseite und
 Projekte ohne Eintrag verwenden `default`.

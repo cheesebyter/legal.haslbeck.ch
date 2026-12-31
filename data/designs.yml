@@ -3,5 +3,5 @@
 default: flow100
 projects:
   haslbeck: flow100
-  capthook: flow100
+  capthook: capthook
   weedli: weedli
